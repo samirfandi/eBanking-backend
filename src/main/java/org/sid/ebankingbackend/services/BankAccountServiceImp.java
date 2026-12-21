@@ -283,9 +283,9 @@ public class BankAccountServiceImp implements BankAccountService{
 
 
     @Override 
-    public List<BankAccountDTO> bankAccountListByCustomerId(String accountId){
+    public List<BankAccountDTO> bankAccountListByCustomerId(String customerId){
 
-        List<BankAccount> list = bankAccountRepository.findByCustomerId(accountId);
+        List<BankAccount> list = bankAccountRepository.findByCustomerId(customerId);
 
         List<BankAccountDTO> res = list.stream().map(account -> {
             if (account instanceof SavingAccount){
