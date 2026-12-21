@@ -11,7 +11,7 @@ public interface CustomerRepository extends JpaRepository<Customer, Long>{
 
     //public List<Customer> findByNameContains(String key);
 
-    @Query ("select c from Customer c where c.name like :kw")
+    @Query ("select c from Customer c where c.name like CONCAT('%', :kw, '%')")
     public List<Customer> findByNameContains(@Param(value="kw") String keyword);
 }   
 
