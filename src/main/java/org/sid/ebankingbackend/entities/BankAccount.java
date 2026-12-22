@@ -42,3 +42,4 @@ public class BankAccount {
     private List<Operation> accountOperations;
 
 }
+
