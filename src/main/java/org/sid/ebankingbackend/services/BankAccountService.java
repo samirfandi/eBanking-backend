@@ -42,7 +42,7 @@ public interface BankAccountService {
     List<OperationDTO> accountHistory(String accountId);
     AccountHistoryDTO accountHistoryPage(String accountId, int page, int size)throws BankAccountNotFoundException;
     List<CustomerDTO> searchCustomers(String key);
-    List<BankAccountDTO> bankAccountListByCustomerId(String accountId);
+    List<BankAccountDTO> bankAccountListByCustomerId(Long accountId);
     CurrentAccountDTO saveCurrentAccountR(double initialBalance, double overDraft, Long customerId)
             throws CustomerNotFoundException;
 

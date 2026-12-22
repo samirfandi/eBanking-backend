@@ -283,7 +283,7 @@ public class BankAccountServiceImp implements BankAccountService{
 
 
     @Override 
-    public List<BankAccountDTO> bankAccountListByCustomerId(String customerId){
+    public List<BankAccountDTO> bankAccountListByCustomerId(Long customerId){
 
         List<BankAccount> list = bankAccountRepository.findByCustomerId(customerId);
 
