@@ -1,5 +1,7 @@
 package org.sid.ebankingbackend.repositories;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.List;
 
 import org.aspectj.lang.annotation.Before;
@@ -11,29 +13,32 @@ import org.sid.ebankingbackend.entities.Customer;
 import org.sid.ebankingbackend.enums.AccountStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.test.context.ActiveProfiles;
 
 
-
-//@DataJpaTest 
+@ActiveProfiles ("test")
+@DataJpaTest 
 public class BankAccountRepositoryTest {
 
     @Autowired 
     BankAccountRepository bankAccountRepository;
 
+    Long customerId = 123L;
+    Customer customer1 = new Customer(customerId, null, null, null);
+
+
+
     @BeforeEach 
     public void setUpBankAccounts(){
 
-
-        Long customerId = 34L;
-
-        Customer customer1 = new Customer(customerId, null, null, null);
+    
 
         BankAccount bankAccount1 = BankAccount.builder()
-                                        .id("123")
+                                        .id(null)
                                         .Balance(123L)
                                         .createdAt(null)
                                         .accountOperations(null)
-                                        .customer(null)
+                                        .customer(customer1)
                                         .status(AccountStatus.CREATED)
                                         .build();
 
@@ -42,14 +47,22 @@ public class BankAccountRepositoryTest {
     }
 
 
-    //@Test
-    void testFindByCustomerIdWhenNoAccountAssociated() {
+    @Test
+    public void testFindByCustomerIdWhenNoAccountAssociated() {
 
-        String customerId = "34L";
+        List<BankAccount> result = bankAccountRepository.findByCustomerId(22L);
+
+        assertTrue(result.size() == 0);
+
+    }
+
+     @Test
+    public void testFindByCustomerIdWhenAccountAssociated() {
+
 
         List<BankAccount> result = bankAccountRepository.findByCustomerId(customerId);
 
-        
+        assertTrue(result.size() == 1);
 
 
     }
