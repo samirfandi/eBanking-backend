@@ -11,7 +11,7 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, String
 
     //public BankAccount findById(String id) ;
 
-    List<BankAccount> findByCustomerId(String customerId);
+    List<BankAccount> findByCustomerId(Long customerId);
     
     
 }
