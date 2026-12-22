@@ -102,7 +102,7 @@ public class BankAccountRestAPI {
     }
 
     @GetMapping ("/accounts/customer/{customerId}")
-    public List<BankAccountDTO> customerAccounts(@PathVariable (name = "customerId") String customerId){
+    public List<BankAccountDTO> customerAccounts(@PathVariable (name = "customerId") Long customerId){
 
         List<BankAccountDTO> res = bankAccountServiceImp.bankAccountListByCustomerId(customerId);
         return  res;
